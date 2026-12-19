@@ -33,7 +33,7 @@ src/app/          Sayfalar, Server Actions (actions.ts) ve JSON API (api/)
 src/components/   Formlar, katılımcı listesi ve özet kartı
 src/lib/
   validation.ts   Form ve API doğrulamaları
-  services.ts     İş kuralları (kontenjan, check-in)
+  services.ts     İş kuralları (kontenjan, check-in, kayıt iptali)
   repository.ts   Tüm SQL sorguları
   db.ts           Veritabanı bağlantısı ve tablolar
   types.ts        Ortak tipler
@@ -47,13 +47,14 @@ Bir istek şu yolu izler: **sayfa, form veya API → `services.ts` → `reposito
 
 ## API
 
-| Uç nokta                                | Ne yapar                       |
-| --------------------------------------- | ------------------------------ |
-| `GET /api/events`                       | Etkinlikleri listeler          |
-| `POST /api/events`                      | Etkinlik oluşturur             |
-| `GET /api/events/[id]`                  | Etkinlik, katılımcılar ve özet |
-| `POST /api/events/[id]/registrations`   | Katılımcı kaydeder             |
-| `POST /api/registrations/[id]/check-in` | Check-in yapar                 |
+| Uç nokta                                | Ne yapar                        |
+| --------------------------------------- | ------------------------------- |
+| `GET /api/events`                       | Etkinlikleri listeler           |
+| `POST /api/events`                      | Etkinlik oluşturur              |
+| `GET /api/events/[id]`                  | Etkinlik, katılımcılar ve özet  |
+| `POST /api/events/[id]/registrations`   | Katılımcı kaydeder              |
+| `POST /api/registrations/[id]/check-in` | Check-in yapar                  |
+| `DELETE /api/registrations/[id]`        | Kaydı iptal eder (kalıcı siler) |
 
 Hatalar `{ "errors": ["..."] }` biçiminde döner.
 
