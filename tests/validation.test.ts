@@ -11,7 +11,7 @@ const CAPACITY_ERROR = "Kontenjan 1 veya daha büyük bir tam sayı olmalı.";
 const PAST_DATE_ERROR = "Etkinlik tarihi bugünden önce olamaz.";
 
 // Testler gerçek tarihe bağlı olmasın diye "bugün" sabittir.
-const TODAY = "2030-05-20";
+const TODAY = "2099-05-20";
 
 function eventErrors(fields: Record<string, unknown>): string[] {
   const result = validateEvent({ ...validEvent, ...fields }, TODAY);
@@ -56,14 +56,14 @@ describe("etkinlik doğrulama", () => {
     },
   );
 
-  test.each(["2030-05-19", "2029-12-31"])(
+  test.each(["2099-05-19", "2098-12-31"])(
     "bugünden önceki tarih reddedilir: %j",
     (date) => {
       expect(eventErrors({ date })).toEqual([PAST_DATE_ERROR]);
     },
   );
 
-  test.each(["2030-05-20", "2030-05-21", "2031-01-01"])(
+  test.each(["2099-05-20", "2099-05-21", "2100-01-01"])(
     "bugün ve sonraki tarihler kabul edilir: %j",
     (date) => {
       expect(eventErrors({ date })).toEqual([]);

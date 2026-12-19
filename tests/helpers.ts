@@ -9,7 +9,7 @@ import type { Event, Registration, Result } from "@/lib/types";
 
 export const validEvent = {
   title: "Test Etkinliği",
-  date: "2030-05-20",
+  date: "2099-05-20",
   location: "Ankara",
   capacity: 2,
 };
