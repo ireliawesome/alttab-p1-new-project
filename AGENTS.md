@@ -9,7 +9,7 @@ Bir istek her zaman şu katmanlardan geçer: **sayfa, form (`src/app/actions.ts`
 - **İş kuralları** yalnızca `services.ts` içinde olur. Sayfalar, Server Actions ve Route Handler'lar kural içermez; servisi çağırır.
 - **SQL** yalnızca `repository.ts` içinde olur. Repository iş kuralı içermez.
 - **Girdi doğrulaması** `validation.ts` içinde, diğer doğrulamaların yanında olur. Servisler ham girdiyi buradan geçirir.
-- **Tablo tanımları** `db.ts` içindedir (`CREATE TABLE IF NOT EXISTS`). Var olan bir tabloya kolon eklemek mevcut `data/app.db` dosyasını güncellemez; bunun nasıl ele alındığı PR açıklamasında yazılmalıdır.
+- **Tablo tanımları** `db.ts` içindedir (`CREATE TABLE IF NOT EXISTS`). Bu ifade var olan tabloyu değiştirmez; bu yüzden yeni bir kolon hem `CREATE_TABLES`'a hem de `addMissingColumns`'a eklenir. Böylece eski `data/app.db` dosyaları ilk bağlantıda güncellenir. Bunun için `tests/db.test.ts`'e eski şemayla bir test eklenir.
 
 ## Hatalar ve mesajlar
 

@@ -10,6 +10,8 @@ const EVENTS = [
     title: "Yapay Zeka Atölyesi",
     inDays: 0,
     location: "İstanbul",
+    description:
+      "Üretken yapay zeka araçlarıyla uygulamalı bir gün. Dizüstü bilgisayarınızı getirmeyi unutmayın.",
     capacity: 20,
     registered: 12,
     checkedIn: 5,
@@ -26,6 +28,8 @@ const EVENTS = [
     title: "Veri Bilimi Semineri",
     inDays: 14,
     location: "İzmir",
+    description:
+      "Veri temizleme, görselleştirme ve modelleme üzerine konuşmalar ve soru-cevap.",
     capacity: 30,
     registered: 11,
     checkedIn: 0,

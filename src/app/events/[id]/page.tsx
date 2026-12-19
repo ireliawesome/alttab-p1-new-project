@@ -1,4 +1,4 @@
-// Etkinlik detayı: bilgiler, özet kartı, kayıt formu ve katılımcı listesi.
+// Etkinlik detayı: bilgiler, açıklama, özet kartı, kayıt formu ve katılımcı listesi.
 import { notFound } from "next/navigation";
 import { AttendeeList } from "@/components/AttendeeList";
 import { RegistrationForm } from "@/components/RegistrationForm";
@@ -24,6 +24,9 @@ export default async function EventDetailPage({ params }: Props) {
         {formatDate(event.date)} · {event.location} · Kontenjan:{" "}
         {event.capacity}
       </p>
+      {event.description && (
+        <p className="event-description">{event.description}</p>
+      )}
       <SummaryCard summary={summary} />
 
       <h2>Katılımcı kaydı</h2>
