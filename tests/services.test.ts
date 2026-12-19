@@ -22,8 +22,8 @@ describe("etkinlikler", () => {
   });
 
   test("etkinlikler tarihe göre sıralanır", () => {
-    addEvent({ title: "Sonraki", date: "2030-06-01" });
-    addEvent({ title: "Önceki", date: "2030-01-01" });
+    addEvent({ title: "Sonraki", date: "2099-06-01" });
+    addEvent({ title: "Önceki", date: "2099-01-01" });
 
     const titles = listEvents().map((event) => event.title);
     expect(titles).toEqual(["Önceki", "Sonraki"]);

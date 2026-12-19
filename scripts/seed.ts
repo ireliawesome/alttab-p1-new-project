@@ -2,6 +2,7 @@
 import { closeDb } from "@/lib/db";
 import { clearAllData } from "@/lib/repository";
 import { checkIn, createEvent, registerAttendee } from "@/lib/services";
+import { currentDate } from "@/lib/validation";
 import type { Result } from "@/lib/types";
 
 const EVENTS = [
@@ -70,7 +71,7 @@ function createAttendee(index: number) {
 }
 
 function dateAfterDays(days: number): string {
-  const date = new Date();
+  const date = new Date(`${currentDate()}T00:00:00Z`);
   date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
