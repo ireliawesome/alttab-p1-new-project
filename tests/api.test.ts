@@ -47,6 +47,36 @@ describe("/api/events", () => {
     expect(await response.json()).toMatchObject(validEvent);
   });
 
+  test("POST açıklamayı kaydeder ve GET ile döndürür", async () => {
+    const body = JSON.stringify({ ...validEvent, description: "Atölye." });
+    const created = await postEvent(postRequest(body));
+    const event = await created.json();
+    expect(event).toMatchObject({ description: "Atölye." });
+
+    const response = await getEvent(new Request(URL), context(event.id));
+    expect((await response.json()).event).toMatchObject({
+      description: "Atölye.",
+    });
+  });
+
+  test("POST açıklamasız etkinlikte description null döner", async () => {
+    const response = await postEvent(postRequest(JSON.stringify(validEvent)));
+    expect(await response.json()).toMatchObject({ description: null });
+  });
+
+  test("POST uzun açıklamada 400 ve hata mesajı döndürür", async () => {
+    const body = JSON.stringify({
+      ...validEvent,
+      description: "a".repeat(501),
+    });
+    const response = await postEvent(postRequest(body));
+
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({
+      errors: ["Açıklama en fazla 500 karakter olabilir."],
+    });
+  });
+
   test("POST geçersiz kontenjanda 400 ve hata mesajı döndürür", async () => {
     const body = JSON.stringify({ ...validEvent, capacity: 0 });
     const response = await postEvent(postRequest(body));

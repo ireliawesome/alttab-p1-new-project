@@ -27,7 +27,7 @@ describe("etkinlik doğrulama", () => {
   test("geçerli etkinlik kabul edilir", () => {
     expect(validateEvent(validEvent, TODAY)).toEqual({
       ok: true,
-      value: validEvent,
+      value: { ...validEvent, description: null },
     });
   });
 
@@ -73,6 +73,35 @@ describe("etkinlik doğrulama", () => {
   test("bugün, Türkiye saatine göre hesaplanır", () => {
     expect(currentDate(new Date("2030-05-19T20:59:00Z"))).toBe("2030-05-19");
     expect(currentDate(new Date("2030-05-19T21:00:00Z"))).toBe("2030-05-20");
+  });
+
+  test("açıklama kaydedilir; baştaki ve sondaki boşluklar silinir", () => {
+    const result = validateEvent(
+      { ...validEvent, description: "  Uygulamalı atölye.  " },
+      TODAY,
+    );
+    expect(result).toMatchObject({
+      ok: true,
+      value: { description: "Uygulamalı atölye." },
+    });
+  });
+
+  test.each([undefined, "", "   "])(
+    "boş açıklama null olarak kaydedilir: %j",
+    (description) => {
+      const result = validateEvent({ ...validEvent, description }, TODAY);
+      expect(result).toMatchObject({ ok: true, value: { description: null } });
+    },
+  );
+
+  test("açıklama 500 karakter olabilir", () => {
+    expect(eventErrors({ description: "a".repeat(500) })).toEqual([]);
+  });
+
+  test("500 karakterden uzun açıklama reddedilir", () => {
+    expect(eventErrors({ description: "a".repeat(501) })).toEqual([
+      "Açıklama en fazla 500 karakter olabilir.",
+    ]);
   });
 
   test("kontenjan 1 olabilir", () => {

@@ -1,4 +1,4 @@
-// SQLite bağlantısını açar ve tabloları ilk bağlantıda oluşturur.
+// SQLite bağlantısını açar; tabloları ilk bağlantıda oluşturur ve eksik kolonları ekler.
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import Database from "better-sqlite3";
@@ -10,6 +10,7 @@ const CREATE_TABLES = `
     date TEXT NOT NULL,
     location TEXT NOT NULL,
     capacity INTEGER NOT NULL,
+    description TEXT,
     created_at TEXT NOT NULL
   );
 
@@ -32,8 +33,18 @@ export function getDb(): Database.Database {
     mkdirSync(dirname(path), { recursive: true });
     connection = new Database(path);
     connection.exec(CREATE_TABLES);
+    addMissingColumns(connection);
   }
   return connection;
+}
+
+// CREATE TABLE IF NOT EXISTS var olan tabloyu değiştirmez; sonradan eklenen
+// kolonlar eski veritabanı dosyalarına burada eklenir.
+function addMissingColumns(db: Database.Database): void {
+  const columns = db.pragma("table_info(events)") as { name: string }[];
+  if (!columns.some((column) => column.name === "description")) {
+    db.exec("ALTER TABLE events ADD COLUMN description TEXT");
+  }
 }
 
 export function closeDb(): void {
