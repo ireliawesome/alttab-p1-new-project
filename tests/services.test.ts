@@ -1,6 +1,7 @@
-// İş kurallarının testleri: listeleme, kontenjan ve check-in.
+// İş kurallarının testleri: listeleme, kontenjan, check-in ve kayıt iptali.
 import { describe, expect, test } from "vitest";
 import {
+  cancelRegistration,
   checkIn,
   getEventDetail,
   listEvents,
@@ -100,6 +101,55 @@ describe("check-in", () => {
       registered: 2,
       checkedIn: 1,
       available: 3,
+    });
+  });
+});
+
+describe("kayıt iptali", () => {
+  test("iptal edilen kayıt silinir ve özet güncellenir", () => {
+    const event = addEvent({ capacity: 2 });
+    const registration = addAttendee(event.id);
+    const other = addAttendee(event.id);
+
+    expect(cancelRegistration(registration.id)).toEqual({
+      ok: true,
+      value: registration,
+    });
+
+    const detail = unwrap(getEventDetail(event.id));
+    expect(detail.registrations).toEqual([other]);
+    expect(detail.summary).toEqual({
+      registered: 1,
+      checkedIn: 0,
+      available: 1,
+    });
+  });
+
+  test("iptal sonrası dolu etkinliğe yeniden kayıt yapılabilir", () => {
+    const event = addEvent({ capacity: 1 });
+    cancelRegistration(addAttendee(event.id).id);
+    expect(registerAttendee(event.id, validAttendee).ok).toBe(true);
+  });
+
+  test("check-in yapılmış kayıt iptal edilemez", () => {
+    const event = addEvent();
+    const registration = unwrap(checkIn(addAttendee(event.id).id));
+
+    expect(cancelRegistration(registration.id)).toEqual({
+      ok: false,
+      reason: "conflict",
+      errors: ["Check-in yapılmış kayıt iptal edilemez."],
+    });
+    expect(unwrap(getEventDetail(event.id)).registrations).toEqual([
+      registration,
+    ]);
+  });
+
+  test("olmayan kayıt iptal edilemez", () => {
+    expect(cancelRegistration(999)).toEqual({
+      ok: false,
+      reason: "not_found",
+      errors: ["Kayıt bulunamadı."],
     });
   });
 });
